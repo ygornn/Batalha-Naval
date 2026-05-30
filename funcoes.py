@@ -1,31 +1,33 @@
 #ver = verificar
-def input_int():
-    val = input("Informe o valor: ")
-    if (not val.isdigit()):
-        print("O valor do dado informado não é um número.")
-        val = input("Digite novamente o valor: ")
-    else:
-        return int(val)
+#Não é uma boa prática colocar inputs dentro de funções 
+def verificar_int(entrada):
+    while True:
+        if (not entrada.isdigit()):
+            print("O tipo do dado informado não é um número.")
+            entrada = input("Informe novamente o valor: ")    
+        else:
+            return int(entrada)
     
-def ver_quantidade_linhas():
-    input_usuario = input_int()
-    
-    if(input_usuario != 5 and input_usuario != 10):
-        print("A quantidade de linhas do tabuleiro informada é inválida.")
-        input_usuario = input("Selecione novamente a quantidade de linhas do tabuleiro (digite o valor 5 ou o valor 10): ")
+def verificar_qntLinhas(entrada):
+    while True:
+        num_linhas = verificar_int(entrada)
+        if(num_linhas != 5 and num_linhas != 10):
+            print("A quantidade de linhas informada não é válida. Escolha o valor 5 ou o valor 10 para o tamanho do tabuleiro.")
+            num_linhas = verificar_int(input("Informe novamente o valor: "))
+        else:
+            return num_linhas
+        
+def verificar_qntNavios(entrada):
+    while True:
+        num_linhas = verificar_int(entrada)
+        if(num_linhas < 5 or num_linhas > 49):
+            print("A quantidade de navios informada não é válida.")
+            num_linhas = verificar_int(input("Escolha um valor no intervalo de 5 e 50."))
+        else:
+            return num_linhas
 
-    return input_usuario
 
-def ver_quantidade_navios():
-    input_usuario = input_int()
-
-    if(input_usuario < 5 or input_usuario > 50):
-        print("A quantidade de embarcações informada é inválida.")
-        input_usuario = input("Informe um valor de embarcações entre 5 e 49")
-
-    return input_usuario
-
-def cria_matriz(num_lin, value = f"o"):
+def cria_matriz(num_lin, value = "o"):
     matriz = []
     for linhas in range(num_lin):
         matriz.append([])
@@ -47,14 +49,17 @@ def matriz_exemplo(num_lin):
 
 def cria_jogada(num_navios, matriz_jogada_jogador):
     for i in range(num_navios):
-        print(f"Informe o índice da linha em que o navio {i + 1} será colocado: ")
-        ind_linha = input_int() - 1
+        ind_linha = verificar_int(input(f"Informe o índice da linha em que o navio {i + 1} será colocado: "))
+        ind_coluna = verificar_int(input(f"Informe o índice da coluna em que o navio {i + 1} será colocado: "))
+        matriz_jogada_jogador[ind_linha - 1][ind_coluna - 1] = "navio"
 
-        print(f"Informe o índice da coluna em que o navio {i + 1} será colocado: ")
-        ind_coluna = input_int() - 1
-        matriz_jogada_jogador[ind_linha][ind_coluna] = "navio"
-    #trocar esse método de inserção de elementos dentro da matriz pelo uso do método split, já que isso melhorará a execução do jogo
-
+def count_navios(matriz):
+    count = 0
+    for linha in range(len(matriz)):
+        for coluna in range(10):
+            if(coluna == "navio"):
+                count += 1
+    return count
 #def ataque_jogador(linha, coluna):
 
 
