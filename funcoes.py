@@ -1,5 +1,7 @@
 #ver = verificar
 #Não é uma boa prática colocar inputs dentro de funções 
+import random
+
 def verificar_int(entrada):
     while True:
         if (not entrada.isdigit()):
@@ -26,8 +28,7 @@ def verificar_qntNavios(entrada):
         else:
             return num_linhas
 
-
-def cria_matriz(num_lin, value = "o"):
+def criar_matriz(num_lin, value = "o"):
     matriz = []
     for linhas in range(num_lin):
         matriz.append([])
@@ -47,21 +48,25 @@ def matriz_exemplo(num_lin):
             matriz[linhas].append(f"({linhas + 1}, {colunas + 1})")
         print(matriz[linhas])
 
-def cria_jogada(num_navios, matriz_jogada_jogador):
+def adicionar_navios_jogador(num_navios, matriz_jogador):
     for i in range(num_navios):
         ind_linha = verificar_int(input(f"Informe o índice da linha em que o navio {i + 1} será colocado: "))
         ind_coluna = verificar_int(input(f"Informe o índice da coluna em que o navio {i + 1} será colocado: "))
-        matriz_jogada_jogador[ind_linha - 1][ind_coluna - 1] = "navio"
+        matriz_jogador[ind_linha - 1][ind_coluna - 1] = "navio"
+    return matriz_jogador
 
-def count_navios(matriz):
-    count = 0
-    for linha in range(len(matriz)):
-        for coluna in range(10):
-            if(coluna == "navio"):
-                count += 1
-    return count
-#def ataque_jogador(linha, coluna):
+def adicionar_navios_computador(num_navios, num_lin, matriz_computador):
+    for i in range(num_navios):
+        linha = random.randint(0, num_lin - 1)
+        coluna = random.randint(0, 9)
+        matriz_computador[linha][coluna] = "navio"
+    return matriz_computador
 
+def contar_navios(matriz):
+    navios = 0
+    for i in range(len(matriz)):
+        navios += matriz[i].count("navio")
+    return navios
 
 #tenho que verificar que os navios não podem ser colocados na mesma posição
 #fazer função para os acertos nas jogadas

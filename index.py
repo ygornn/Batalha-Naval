@@ -1,4 +1,23 @@
 import funcoes as f
+
+def iniciar_jogo(feedback_jogador, feedback_computador, tabuleiro_jogador, tabuleiro_computador):
+    while True:
+        print("\n"*2)
+        print("Jogador, agora o jogo irá começar!")
+        print("\n")
+
+        print("Tabuleiro do Computador")
+        f.print_matriz(feedback_computador)
+        print("-"*60)
+        print(f"Embarcações restantes: {f.contar_navios(tabuleiro_computador)}")
+        #Para determinar a quantidade de embarcações restantes eu preciso percorrer cada linha da minha matriz
+        print("\n")
+
+        print("Tabuleiro do Jogador")
+        f.print_matriz(feedback_jogador)
+        print("-"*60)
+        print(f"Embarcações restantes: {f.contar_navios(tabuleiro_jogador)}")
+        
 def main():
 
     print("#"*25)
@@ -18,25 +37,19 @@ def main():
     print(f"Exemplo dos índices em um campo de batalha com {numero_linhas} linhas: ")  
 
     f.matriz_exemplo(numero_linhas)
-    
+
     print("\n")
 
-    feedback_jogador = f.cria_matriz(numero_linhas)
-    tabuleiro_jogador = f.cria_matriz(numero_linhas)
+    feedback_jogador = f.criar_matriz(numero_linhas)
+    tabuleiro_jogador = f.criar_matriz(numero_linhas)
 
-    feedback_computador = f.cria_matriz(numero_linhas)
-    tabuleiro_computador = f.cria_matriz(numero_linhas) #falta definir a jogada do computador com random
+    feedback_computador = f.criar_matriz(numero_linhas)
+    tabuleiro_computador = f.criar_matriz(numero_linhas) #falta definir a jogada do computador com random
 
-    f.cria_jogada(numero_navios, tabuleiro_jogador)
-    print("\n"*7)
-    print("Jogador, agora o jogo irá começar!")
+    tabuleiro_jogador = f.adicionar_navios_jogador(numero_navios, tabuleiro_jogador)
+    tabuleiro_computador = f.adicionar_navios_computador(numero_navios, numero_linhas, tabuleiro_computador)
 
-    print("Tabuleiro do Computador")
-    f.print_matriz(feedback_computador)
-    print(f"Embarcações restantes: {f.count_navios(tabuleiro_jogador)}")
-
-    print("Tabuleiro do Jogador")
-    f.print_matriz(feedback_jogador)
-    print(f"Embarcações restantes: {tabuleiro_jogador.count("navio")}")
+    iniciar_jogo(feedback_jogador, feedback_computador, tabuleiro_jogador, tabuleiro_computador)
 
 main()
+
