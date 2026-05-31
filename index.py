@@ -1,25 +1,21 @@
 import funcoes as f
 
+# def setup_jogo():
+
 def iniciar_jogo(feedback_jogador, feedback_computador, tabuleiro_jogador, tabuleiro_computador):
+    turno = 0
     while True:
-        print("\n"*2)
-        print("Jogador, agora o jogo irá começar!")
+        #Eu tenho que randomizar quem iniciará atacando/ I have to fix the display feedback
+        f.mostrar_feedback(feedback_jogador, feedback_computador, tabuleiro_jogador, tabuleiro_computador)
+        turno += 1
         print("\n")
-
-        print("Tabuleiro do Computador")
-        f.print_matriz(feedback_computador)
-        print("-"*60)
-        print(f"Embarcações restantes: {f.contar_navios(tabuleiro_computador)}")
-        #Para determinar a quantidade de embarcações restantes eu preciso percorrer cada linha da minha matriz
-        print("\n")
-
-        print("Tabuleiro do Jogador")
-        f.print_matriz(feedback_jogador)
-        print("-"*60)
-        print(f"Embarcações restantes: {f.contar_navios(tabuleiro_jogador)}")
-        
+        print("#"*130)
+        print(f"\n{turno}° turno\n")
+        f.ataque_jogador(feedback_computador, tabuleiro_computador)
+        f.mostrar_feedback(feedback_jogador, feedback_computador, tabuleiro_jogador, tabuleiro_computador)
+        f.ataque_computador(feedback_jogador, tabuleiro_jogador)
+      
 def main():
-
     print("#"*25)
     print("Bem-vindo ao jogo de Batalha Naval!\n")
     print("Jogador, selecione a quantidade de linhas que deseja que o tabuleiro da batalha naval possua.")
@@ -48,6 +44,10 @@ def main():
 
     tabuleiro_jogador = f.adicionar_navios_jogador(numero_navios, tabuleiro_jogador)
     tabuleiro_computador = f.adicionar_navios_computador(numero_navios, numero_linhas, tabuleiro_computador)
+
+    print("\n"*2)
+    print("Jogador, o jogo irá começar!")
+    print("\n")
 
     iniciar_jogo(feedback_jogador, feedback_computador, tabuleiro_jogador, tabuleiro_computador)
 

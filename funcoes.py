@@ -49,6 +49,7 @@ def matriz_exemplo(num_lin):
         print(matriz[linhas])
 
 def adicionar_navios_jogador(num_navios, matriz_jogador):
+    #I have to add a verification to catch if the number digited is valid
     for i in range(num_navios):
         ind_linha = verificar_int(input(f"Informe o índice da linha em que o navio {i + 1} será colocado: "))
         ind_coluna = verificar_int(input(f"Informe o índice da coluna em que o navio {i + 1} será colocado: "))
@@ -67,6 +68,62 @@ def contar_navios(matriz):
     for i in range(len(matriz)):
         navios += matriz[i].count("navio")
     return navios
+
+def mostrar_feedback(feedback_jogador, feedback_computador, matriz_jogador, matriz_computador):
+
+    print("Tabuleiro do Computador")
+    print_matriz(feedback_computador)
+    print("-"*50)
+    print(f"Embarcações restantes: {contar_navios(matriz_computador)}")
+    print("\n")
+
+    print("Tabuleiro do Jogador")
+    print_matriz(feedback_jogador)
+    print("-"*50)
+    print(f"Embarcações restantes: {contar_navios(matriz_jogador)}")
+    #print(matriz_computador)
+
+def ataque_jogador(feedback_computador, matriz_computador):
+
+    print("Turno do Jogador:")
+    linha = verificar_int(input("Informe o índice da linha que deseja atacar: ")) - 1
+    coluna = verificar_int(input("Informe o índice da coluna que deseja atacar: ")) - 1
+
+    print("\n")
+    if(matriz_computador[linha][coluna] == "navio"):
+        print("Parabéns! Você acertou um navio do computador!")
+        matriz_computador[linha][coluna] = "X"
+        feedback_computador[linha][coluna] = "X"
+
+    elif(matriz_computador[linha][coluna] == "o"):
+        print("Você não acertou nenhuma embarcação nessa jogada.")
+        matriz_computador[linha][coluna] = "0"
+        feedback_computador[linha][coluna] = "0"
+    else:
+        print("Você já atacou essa posição!")
+
+    return matriz_computador
+
+def ataque_computador(feedback_jogador, matriz_jogador):
+    print("\n")
+
+    print("Turno do Computador:")
+    linha = random.randint(0, len(matriz_jogador) -1)
+    coluna = random.randint(0, 9)
+    print(f"O computador atacou a linha com o índice: {linha + 1}")
+    print(f"O computador atacou a coluna com o índice: {coluna + 1}\n")
+
+    if(matriz_jogador[linha][coluna] == "navio"):
+        print("O computador acertou um navio do jogador!")
+        matriz_jogador[linha][coluna] = "X"
+        feedback_jogador[linha][coluna] = "X"
+
+    elif(matriz_jogador[linha][coluna] == "o"):
+        print("O computador não acertou nenhuma embarcação nessa jogada.")
+        matriz_jogador[linha][coluna] = "0"
+        feedback_jogador[linha][coluna] = "0"
+    
+    return feedback_jogador
 
 #tenho que verificar que os navios não podem ser colocados na mesma posição
 #fazer função para os acertos nas jogadas
