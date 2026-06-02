@@ -1,5 +1,10 @@
-#ver = verificar
-#Não é uma boa prática colocar inputs dentro de funções 
+#O QUE FALTA:
+#tenho que verificar que os navios não podem ser colocados na mesma posição
+#tenho que verificar que a quantidade de navios do computador seja igual a do jogador, nunca menor
+#fazer função para os acertos nas jogadas
+#fazer função para os erros nas jogadas
+#fazer função para randomizar quem começará atacando (computador ou jogador)
+
 import random
 
 def verificar_int(entrada):
@@ -19,14 +24,14 @@ def verificar_qntLinhas(entrada):
         else:
             return num_linhas
         
-def verificar_qntNavios(entrada):
-    while True:
-        num_linhas = verificar_int(entrada)
-        if(num_linhas < 5 or num_linhas > 49):
-            print("A quantidade de navios informada não é válida.")
-            num_linhas = verificar_int(input("Escolha um valor no intervalo de 5 e 50."))
-        else:
-            return num_linhas
+# def verificar_qntNavios(entrada):
+#     while True:
+#         num_linhas = verificar_int(entrada)
+#         if(num_linhas < 5 or num_linhas > 49):
+#             print("A quantidade de navios informada não é válida.")
+#             num_linhas = verificar_int(input("Escolha um valor no intervalo de 5 e 50."))
+#         else:
+#             return num_linhas
 
 def criar_matriz(num_lin, value = "o"):
     matriz = []
@@ -48,16 +53,16 @@ def matriz_exemplo(num_lin):
             matriz[linhas].append(f"({linhas + 1}, {colunas + 1})")
         print(matriz[linhas])
 
-def adicionar_navios_jogador(num_navios, matriz_jogador):
+def adicionar_navios_jogador(matriz_jogador):
     #I have to add a verification to catch if the number digited is valid
-    for i in range(num_navios):
+    for i in range(5):
         ind_linha = verificar_int(input(f"Informe o índice da linha em que o navio {i + 1} será colocado: "))
         ind_coluna = verificar_int(input(f"Informe o índice da coluna em que o navio {i + 1} será colocado: "))
         matriz_jogador[ind_linha - 1][ind_coluna - 1] = "navio"
     return matriz_jogador
 
-def adicionar_navios_computador(num_navios, num_lin, matriz_computador):
-    for i in range(num_navios):
+def adicionar_navios_computador(num_lin, matriz_computador):
+    for i in range(5):
         linha = random.randint(0, num_lin - 1)
         coluna = random.randint(0, 9)
         matriz_computador[linha][coluna] = "navio"
@@ -125,6 +130,49 @@ def ataque_computador(feedback_jogador, matriz_jogador):
     
     return feedback_jogador
 
-#tenho que verificar que os navios não podem ser colocados na mesma posição
-#fazer função para os acertos nas jogadas
-#fazer função para os erros nas jogadas
+def iniciar_jogo(feedback_jogador, feedback_computador, matriz_jogador, matriz_computador):
+    turno = 0
+    while True:
+        #Eu tenho que randomizar quem iniciará atacando/ I have to fix the display feedback
+        mostrar_feedback(feedback_jogador, feedback_computador, matriz_jogador, matriz_computador)
+        turno += 1
+        print("\n")
+        print("#"*100)
+        print(f"\n{turno}° turno\n")
+        print_matriz(matriz_computador)
+        print_matriz(matriz_jogador)
+        ataque_jogador(feedback_computador, matriz_computador)
+        mostrar_feedback(feedback_jogador, feedback_computador, matriz_jogador, matriz_computador)
+        ataque_computador(feedback_jogador, matriz_jogador)
+
+        resultado = resultado_final(matriz_jogador, matriz_computador)
+
+        decisao = ""
+        if(resultado):
+            print("Placar final: ")
+            print(f"Navios jogador: {contar_navios(matriz_jogador)}")
+            print(f"Navios computador: {contar_navios(matriz_computador)}")
+            
+            decisao = input("Jogador, você deseja jogar novamente? (S/N):").lower()
+
+        if(decisao == "n"):
+            print("\nJogo feito por Letícia P, Júlia V. e Ygor")
+            print("Obrigado por jogar nosso jogo!")
+            break
+        #if(decisao == "S"):
+            
+
+
+def resultado_final(matriz_jogador, matriz_computador):
+    if (contar_navios(matriz_computador) == 0):
+        print("Parabéns Jogador, você venceu :)))))))))")
+        print("Você arrasar todas as embarcações do computador!\n")
+        return True
+    
+    if(contar_navios(matriz_jogador) == 0):
+        print("O computador derrubou todas as suas embarcações Jogador.")
+        print("O computador venceu o jogo :(\n")
+        return True
+
+# def resetar_jogo():
+    
