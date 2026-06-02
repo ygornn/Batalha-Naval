@@ -1,9 +1,8 @@
 #O QUE FALTA:
 #tenho que verificar que os navios não podem ser colocados na mesma posição
 #tenho que verificar que a quantidade de navios do computador seja igual a do jogador, nunca menor
-#fazer função para os acertos nas jogadas
-#fazer função para os erros nas jogadas
 #fazer função para randomizar quem começará atacando (computador ou jogador)
+#implementar o desafio
 
 import random
 
