@@ -2,37 +2,42 @@ import funcoes as f
 
 #def setup_jogo():
 def main():
-    #adicionado personalização no cabeçalho e em demais linhas para o usúario
-    print("=" * 60)
+    #Personalização
+    print("=" * 50)
     print("     BEM-VINDO AO JOGO DE BATALHA NAVAL!")
-    print("=" * 60)
+    print("=" * 50)
+    # Tamanho do tabuleiro
+    print("\nSelecione o tamanho do tabuleiro:")
+    numero_linhas = f.verificar_qntLinhas(input("Digite 5 (5x10) ou 10 (10x10): "))
 
-    print("Selecione o tamanho do tabuleiro:")
-    numero_linhas = f.verificar_qntLinhas(input("  Digite 5 (5x10) ou 10 (10x10): "))
+    # Frota
+    print("\nA frota de cada jogador é composta por:")
+    for nome, tamanho in f.FROTA:
+        print(f"- {nome}: {tamanho} posição")
 
-    qnt_navios = 5 ##quantidade fixa não permite que o usúario altere
-    print(f"\nCada jogador terá 5 navios.")
-
+    # EXemplos
+    print(f"\nExemplo de índices do tabuleiro {numero_linhas}x10:")
     f.matriz_exemplo(numero_linhas)
 
-    print(f"\nJogador, posicione seus 5 navios:")
+    print(f"\nJogador, posicione sua frota:")
     tabuleiro_jogador    = f.criar_matriz(numero_linhas)
     tabuleiro_computador = f.criar_matriz(numero_linhas)
 
-    tabuleiro_jogador    = f.adicionar_navios_jogador(tabuleiro_jogador, qnt_navios)
-    tabuleiro_computador = f.adicionar_navios_computador(numero_linhas, tabuleiro_computador, qnt_navios)
+    tabuleiro_jogador,    frota_jogador    = f.adicionar_navios_jogador(tabuleiro_jogador, numero_linhas)
+    tabuleiro_computador, frota_computador = f.adicionar_navios_computador(tabuleiro_computador, numero_linhas)
 
     feedback_jogador    = f.criar_matriz(numero_linhas)
     feedback_computador = f.criar_matriz(numero_linhas)
 
     print("\nTodos os navios foram posicionados. O jogo vai começar!")
 
-    #loop
     f.iniciar_jogo(
         feedback_jogador,
         feedback_computador,
         tabuleiro_jogador,
-        tabuleiro_computador
+        tabuleiro_computador,
+        frota_jogador,
+        frota_computador
     )
-
+    
 main()
